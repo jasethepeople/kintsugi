@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-05T19:27:54.281Z",
+  "injected": 5,
+  "caught": 4,
+  "missed": 1,
+  "cases": [
+    {
+      "name": "duplicate JSON keys",
+      "class": "parser integrity",
+      "caught": true,
+      "note": "Strict parser rejects duplicate object members."
+    },
+    {
+      "name": "oversized serialized input",
+      "class": "resource limits",
+      "caught": true,
+      "note": "Raw input ceiling rejects over 1 MiB."
+    },
+    {
+      "name": "sequence gap",
+      "class": "chain correctness",
+      "caught": true,
+      "note": "Non-contiguous sequence is rejected."
+    },
+    {
+      "name": "unknown message field",
+      "class": "schema validation",
+      "caught": true,
+      "note": "Unknown schema field is rejected."
+    },
+    {
+      "name": "physically impossible sensor value",
+      "class": "domain semantics",
+      "caught": false,
+      "note": "No domain plausibility rule exists; a valid signature passes. This is the recorded blind spot."
+    }
+  ]
+}

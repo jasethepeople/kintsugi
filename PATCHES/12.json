@@ -1,0 +1,1 @@
+{"id":"K12","flag":"k12","value":false,"changes":[{"file":"README.md","before":"**no party is trusted**","after":"**the bootstrap publisher key is trusted out of band**"}]}

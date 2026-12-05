@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-05T19:27:54.231Z",
+  "generator": "deterministic KINTSUGI mutation probes v1",
+  "samplingNote": "Wilson intervals are descriptive only. These are designed, non-random probes and do not support population miss-rate inference.",
+  "target": 0.95,
+  "results": [
+    {
+      "class": "correctness",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "security",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "spec contradiction",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "unsafe default",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "overclaim",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "false trust assumption",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    },
+    {
+      "class": "meta-mistake",
+      "caught": 24,
+      "total": 24,
+      "rate": 1,
+      "wilson95": {
+        "lower": 0.8620194241710247,
+        "upper": 1
+      },
+      "misses": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { generateKeys } from "../src/crypto";
+import { defects } from "../src/flags";
+import { verifyChain } from "../src/protocol";
+import { Publisher } from "../src/publisher";
+
+const root = path.resolve(import.meta.dir, "..");
+if (Object.values(defects).some(Boolean)) throw new Error("positive corpus requires fixed profile");
+const now = 1_700_000_000_000;
+const policy = { maxAgeMs: 30_000, futureSkewMs: 5_000, maxChainLength: 10_000 };
+const keys = generateKeys("Ed25519");
+const publisher = new Publisher(keys);
+const validCorpus = Array.from({ length: 100 }, (_, index) => publisher.publish({ temperatureC: 18.25 + index / 100, sensor: "east-1" }, now + index));
+let accepted = 0;
+for (let index = 0; index < validCorpus.length; index++) if (verifyChain(validCorpus.slice(0, index + 1), keys.publicKey, now + 100, policy).ok) accepted++;
+const report = { generatedAt: new Date().toISOString(), corpus: validCorpus.length, accepted, rejected: validCorpus.length - accepted, falsePositiveRate: (validCorpus.length - accepted) / validCorpus.length };
+await mkdir(path.join(root, "reports"), { recursive: true });
+await writeFile(path.join(root, "reports/positive.json"), `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Valid corpus: ${accepted}/${validCorpus.length} accepted; false-positive rate ${report.falsePositiveRate}.`);
+if (accepted !== validCorpus.length) process.exit(1);

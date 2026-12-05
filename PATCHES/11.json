@@ -1,0 +1,1 @@
+{"id":"K11","flag":"k11","value":false,"changes":[{"file":"README.md","before":"**No party holds state**","after":"**Relay request handling is stateless; the content store and subscribers retain state**"}]}

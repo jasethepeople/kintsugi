@@ -1,0 +1,1 @@
+{"id":"K10","flag":"k10","value":false,"changes":[{"file":"README.md","before":"The feed is **immutable** once published.","after":"Each signed point is immutable; the append-only feed's latest value can change when a publisher adds a new point."}]}
